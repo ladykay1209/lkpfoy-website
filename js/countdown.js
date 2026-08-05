@@ -1,11 +1,10 @@
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener("DOMContentLoaded", function () {
 
-    const container =
-        document.getElementById('countdownContainer');
+    const container = document.getElementById("countdownContainer");
 
-    if (!container || typeof events === 'undefined') {
-        return;
-    }
+    if (!container || typeof events === "undefined") return;
+
+    let timer = null;
 
     function startCountdown() {
 
@@ -19,95 +18,70 @@ document.addEventListener('DOMContentLoaded', function () {
             const eventDate = new Date(date);
             const diff = eventDate - now;
 
-            const sevenDays =
-                7 * 24 * 60 * 60 * 1000;
+            // Only show events within the next 7 days
+            if (diff > 0 && diff <= 7 * 24 * 60 * 60 * 1000) {
 
-            if (
-                diff > 0 &&
-                diff <= sevenDays
-            ) {
-                if (
-                    nearestDate === null ||
-                    eventDate < nearestDate
-                ) {
+                if (nearestDate === null || eventDate < nearestDate) {
                     nearestDate = eventDate;
                     nearestEvent = events[date];
                 }
+
             }
         }
 
         if (!nearestDate) {
-            container.style.display = 'none';
+            container.style.display = "none";
             return;
         }
 
-        container.style.display = 'block';
+        container.style.display = "block";
 
-        document.getElementById('eventTitle')
-            .innerHTML =
+        document.getElementById("eventTitle").textContent =
             nearestEvent.title;
 
-        document.getElementById('eventInfo')
-            .innerHTML =
-            nearestDate.toLocaleDateString() +
-            ' • ' +
+        document.getElementById("eventInfo").innerHTML =
+            nearestDate.toLocaleDateString("en-ZA", {
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            }) +
+            "<br>" +
             nearestEvent.venue;
 
         function updateCountdown() {
 
-            const distance =
-                nearestDate - new Date();
+            const distance = nearestDate - new Date();
 
             if (distance <= 0) {
-                container.style.display = 'none';
+
                 clearInterval(timer);
+
+                container.style.display = "none";
+
+                startCountdown(); // Automatically find the next event
+
                 return;
             }
 
-            const days =
-                Math.floor(
-                    distance /
-                    (1000 * 60 * 60 * 24)
-                );
+            document.getElementById("days").textContent =
+                String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, "0");
 
-            const hours =
-                Math.floor(
-                    (distance %
-                        (1000 * 60 * 60 * 24)) /
-                    (1000 * 60 * 60)
-                );
+            document.getElementById("hours").textContent =
+                String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, "0");
 
-            const minutes =
-                Math.floor(
-                    (distance %
-                        (1000 * 60 * 60)) /
-                    (1000 * 60)
-                );
+            document.getElementById("minutes").textContent =
+                String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, "0");
 
-            const seconds =
-                Math.floor(
-                    (distance %
-                        (1000 * 60)) /
-                    1000
-                );
-
-            document.getElementById('days').innerHTML =
-                String(days).padStart(2, '0');
-
-            document.getElementById('hours').innerHTML =
-                String(hours).padStart(2, '0');
-
-            document.getElementById('minutes').innerHTML =
-                String(minutes).padStart(2, '0');
-
-            document.getElementById('seconds').innerHTML =
-                String(seconds).padStart(2, '0');
+            document.getElementById("seconds").textContent =
+                String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, "0");
         }
 
         updateCountdown();
-        const timer =
-            setInterval(updateCountdown, 1000);
+
+        timer = setInterval(updateCountdown, 1000);
     }
 
     startCountdown();
+
 });
