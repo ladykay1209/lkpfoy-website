@@ -12285,6 +12285,24 @@ header a:hover {
     color: #001E44;
 }
 
+#countdownContainer {
+    width: 100%;
+    background-color: #0b2a4a; /* match your navy theme */
+    color: #fff;
+    text-align: center;
+    padding: 12px 10px;
+    font-family: Arial, sans-serif;
+    display: none; /* hidden by default */
+}
+
+#countdownBox {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#countdownBox span {
+    color: gold;
+}
 .calendar-days div {
     height: 80px;
     display: flex;
@@ -12315,29 +12333,11 @@ header a:hover {
     color: #C0392B;
 }
 
-.countdown-container {
-    max-width: 1000px;
-    margin: 40px auto;
-    padding: 30px;
-    text-align: center;
-    background: #001E44;
-    border-top: 6px solid #D4AF37;
-    border-bottom: 6px solid #D4AF37;
-    border-radius: 15px;
-}
-
 .event-title {
     color: #D4AF37;
     margin-bottom: 30px;
     font-family: 'Cinzel', serif;
     font-size: 2rem;
-}
-
-.countdown {
-    display: flex;
-    justify-content: center;
-    gap: 25px;
-    flex-wrap: wrap;
 }
 
 .time-box {
